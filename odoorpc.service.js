@@ -9,7 +9,7 @@ var __param = (this && this.__param) || function (paramIndex, decorator) {
     return function (target, key) { decorator(target, key, paramIndex); }
 };
 var core_1 = require("@angular/core");
-var http_1 = require("@angular/http");
+var common_http_1 = require("@angular/common/http");
 require("rxjs/add/operator/toPromise");
 var Cookies = (function () {
     function Cookies() {
@@ -50,7 +50,7 @@ var OdooRPCService = (function () {
             method: "call",
             params: params,
         };
-        this.headers = new http_1.Headers({
+        this.headers = new common_http_1.HttpHeaders({
             "Content-Type": "application/json",
             "X-Openerp-Session-Id": this.cookies.get_sessionId(),
             "Authorization": "Basic " + btoa("" + this.http_auth)
@@ -226,7 +226,7 @@ var OdooRPCService = (function () {
     };
     OdooRPCService = __decorate([
         core_1.Injectable(),
-        __param(0, core_1.Inject(http_1.Http))
+        __param(0, core_1.Inject(common_http_1.HttpClient))
     ], OdooRPCService);
     return OdooRPCService;
 }());
